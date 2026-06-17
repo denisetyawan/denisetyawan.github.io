@@ -52,7 +52,7 @@ const Home = () => {
           </div>
         </div>
       </div>
-      <div className="container mx-auto mt-10 xl:mt-0">
+      <div className="container mx-auto mt-10 mb-2 xl:mt-0 xl:mb-0">
         <p className="mb-4 text-center text-sm uppercase tracking-[0.2em] text-white/40 xl:text-left">
           Product experience with
         </p>
