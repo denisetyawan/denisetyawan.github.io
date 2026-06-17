@@ -1,28 +1,30 @@
+import Image from "next/image";
+
 const companies = [
   {
     name: "eFishery",
     eyebrow: "Logistics PM Support",
-    mark: "eF",
+    logo: "/assets/companies/efishery-removebg.png",
   },
   {
     name: "Koltiva",
     eyebrow: "Traceability Product",
-    mark: "Ko",
+    logo: "/assets/companies/koltiva-removebg.png",
   },
   {
     name: "Weyoco",
     eyebrow: "B2B/B2C Platforms",
-    mark: "Wy",
+    logo: "/assets/companies/weyoco-removebg.png",
   },
   {
     name: "Nusantara Beta Studio",
     eyebrow: "Project Delivery",
-    mark: "NB",
+    logo: "/assets/companies/nbs-removebg.png",
   },
   {
     name: "Bangkit Academy",
     eyebrow: "PM Mentorship",
-    mark: "Ba",
+    logo: "/assets/companies/bangkit-removebg.png",
   },
 ];
 
@@ -36,12 +38,19 @@ const CompanyLogos = ({ compact = false }) => {
       {companies.map((company) => (
         <div
           key={company.name}
-          className="group flex min-h-[108px] flex-col justify-between rounded-lg border border-white/10 bg-[#232329] p-4 transition-colors duration-300 hover:border-accent/60"
+          className="group flex min-h-[156px] flex-col justify-between rounded-lg border border-white/10 bg-[#232329] p-4 transition-colors duration-300 hover:border-accent/60"
           aria-label={company.name}
         >
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-white text-sm font-extrabold tracking-normal text-primary group-hover:bg-accent">
-              {company.mark}
+          <div className="flex flex-col gap-3">
+            <div className="relative flex h-24 w-full items-center justify-center">
+              <div className="absolute inset-x-6 top-1/2 h-10 -translate-y-1/2 rounded-full bg-accent/0 blur-xl transition-colors duration-300 group-hover:bg-accent/15" />
+              <Image
+                src={company.logo}
+                alt={`${company.name} logo`}
+                fill
+                sizes="(min-width: 1024px) 180px, (min-width: 640px) 45vw, 90vw"
+                className="object-contain p-1 drop-shadow-[0_12px_24px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
             <p className="text-base font-semibold leading-tight text-white">
               {company.name}

@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 // about data
 const about = {
   title: "About me",
@@ -122,18 +124,21 @@ const skills = {
   description:
     "Product management toolkit for discovery, delivery, analysis, documentation, and basic implementation literacy.",
   skillList: [
-    { name: "Product Management" },
-    { name: "Jira" },
-    { name: "Figma" },
-    { name: "Miro" },
-    { name: "Whimsical" },
-    { name: "Tableau" },
-    { name: "SQL" },
-    { name: "Airtable" },
-    { name: "Excel" },
-    { name: "Python Basic" },
-    { name: "HTML/CSS" },
-    { name: "Tailwind CSS" },
+    {
+      name: "Product Management",
+      logo: "/assets/skills/logos/product-management.svg",
+    },
+    { name: "Jira", logo: "/assets/skills/logos/jira.svg" },
+    { name: "Figma", logo: "/assets/skills/logos/figma.svg" },
+    { name: "Miro", logo: "/assets/skills/logos/miro.svg" },
+    { name: "Whimsical", logo: "/assets/skills/logos/whimsical.svg" },
+    { name: "Tableau", logo: "/assets/skills/logos/tableau.svg" },
+    { name: "SQL", logo: "/assets/skills/logos/sql.svg" },
+    { name: "Airtable", logo: "/assets/skills/logos/airtable.svg" },
+    { name: "Excel", logo: "/assets/skills/logos/excel.svg" },
+    { name: "Python Basic", logo: "/assets/skills/logos/python.svg" },
+    { name: "HTML/CSS", logo: "/assets/skills/logos/html-css.svg" },
+    { name: "Tailwind CSS", logo: "/assets/skills/logos/tailwindcss.svg" },
   ],
 };
 
@@ -244,9 +249,18 @@ const Resume = () => {
                     return (
                       <li
                         key={index}
-                        className="min-h-[110px] rounded-xl bg-[#232329] px-4 py-5 flex items-center justify-center text-center text-lg font-semibold text-white/80 transition-colors duration-300 hover:text-accent"
+                        className="group min-h-[142px] rounded-xl bg-[#232329] px-4 py-5 flex flex-col items-center justify-center gap-4 text-center text-lg font-semibold text-white/80 transition-colors duration-300 hover:text-accent"
                       >
-                        {skill.name}
+                        <div className="relative h-12 w-12 transition-transform duration-300 group-hover:scale-110">
+                          <Image
+                            src={skill.logo}
+                            alt={`${skill.name} logo`}
+                            fill
+                            sizes="48px"
+                            className="object-contain"
+                          />
+                        </div>
+                        <span>{skill.name}</span>
                       </li>
                     );
                   })}
